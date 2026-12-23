@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment variables & secret files (never commit API keys or secrets!)
+.env
+*.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+*.local
+*.pem
+*.key
+
+# Uploaded resumes and private candidate documents
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node / Frontend dependencies and build outputs
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+build/
+*.tsbuildinfo
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
