@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import ALLOWED_ORIGINS
 from app.models import create_tables
 from app.routers.auth import router as auth_router
 from app.routers.candidate_portal import router as candidate_portal_router
@@ -28,13 +29,6 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
-
-# Allow the local Vite frontend to call this backend API (CORS).
-# Both localhost and 127.0.0.1 are included in case your browser opens either.
-ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
 
 app.add_middleware(
     CORSMiddleware,

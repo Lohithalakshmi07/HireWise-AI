@@ -3,11 +3,9 @@ import re
 from pathlib import Path
 from uuid import uuid4
 
-from app.config import BACKEND_DIR
+from app.config import UPLOADS_DIR
 
-# Local folder where uploaded resumes are stored during development.
-# (In production on GCP, this service can be swapped for Cloud Storage.)
-UPLOADS_DIR = BACKEND_DIR / "uploads"
+# Local folder where uploaded resumes are stored (configurable via UPLOADS_DIR).
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 
